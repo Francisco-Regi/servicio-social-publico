@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tablero de Alumnos</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+    <div class="header">
+        <h1>Tablero de Control - Titulación CUI</h1>
+    </div>
+
+    <div class="main-container">
+        <div class="controls-container">
+            <button class="btn-primary" onclick="window.location.href='/checklist'">
+                📄 Ir a Revisión (Checklist)
+            </button>
+            
+            <input type="text" id="buscador" 
+                   placeholder="Filtrar por Nombre, Matrícula, Carrera o Forma..." 
+                   onkeyup="filtrarTabla()">
+            
+            <button class="btn-primary" onclick="filtrarTabla()">🔍 Buscar</button>
+        </div>
+
+        <div class="table-scroll-container">
+            <table id="tabla-alumnos">
+                <thead>
+                    <tr>
+                        <th>Correo</th>
+                        <th>Matrícula</th>
+                        <th>Nombre</th>
+                        <th>Apellido Paterno</th>
+                        <th>Apellido Materno</th>
+                        <th>Carrera</th>
+                        <th>Forma de Titulación</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div style="margin-top: 10px; color: #555;">
+            Total alumnos: <span id="contador-registros" style="font-weight:bold;">0</span>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Checklist Expediente</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Revisión de Expediente</h1>
+        <button class="btn-primary" onclick="window.location.href='/'" style="float: right;">⬅ Volver</button>
+    </div>
+
+    <div class="main-container">
+        <div class="info-panel">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre del Alumno:</label>
+                    <input type="text" id="input-nombre" list="lista-nombres" placeholder="Buscar..." onchange="buscarPorNombre()">
+                    <datalist id="lista-nombres"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>Matrícula:</label>
+                    <input type="text" id="input-matricula" placeholder="Ej: 1660007" onchange="buscarPorMatricula()">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Forma de titulación:</label>
+                <input type="text" id="input-forma" readonly style="background-color: #f0f0f0;">
+            </div>
+            <p id="mensaje-estado" style="font-weight: bold; margin-top:10px;"></p>
+        </div>
+
+        <div class="action-bar-doc">
+            <button id="btn-completo" class="btn-success" onclick="accionCompleto()" disabled>✅ COMPLETO (Unir y Aceptar)</button>
+            <button id="btn-corregir" class="btn-danger" onclick="accionCorregir()" disabled>❌ CORREGIR (Notificar)</button>
+        </div>
+
+        <div class="table-scroll-container">
+            <table class="checklist-table" id="tabla-principal">
+                <thead>
+                    <tr>
+                        <th rowspan="2" width="40%">Documentos</th>
+                        <th colspan="2" width="10%">Cumple</th>
+                        <th rowspan="2" width="15%">Documento</th>
+                        <th rowspan="2" width="35%">Observaciones</th>
+                    </tr>
+                    <tr><th>Si</th><th>No</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Acta de Aplazamiento (solo si aplica).</td>
+                        <td class="center-check"><input type="checkbox" name="si_1"></td>
+                        <td class="center-check"><input type="checkbox" name="no_1"></td>
+                        <td id="doc-1"></td>
+                        <td><textarea id="obs-1" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>2. Acta de Nacimiento.</td>
+                        <td class="center-check"><input type="checkbox" name="si_2"></td>
+                        <td class="center-check"><input type="checkbox" name="no_2"></td>
+                        <td id="doc-2"></td>
+                        <td><textarea id="obs-2" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>3. Certificado Total de Licenciatura.</td>
+                        <td class="center-check"><input type="checkbox" name="si_3"></td>
+                        <td class="center-check"><input type="checkbox" name="no_3"></td>
+                        <td id="doc-3"></td>
+                        <td><textarea id="obs-3" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>4. Certificado de Bachillerato.</td>
+                        <td class="center-check"><input type="checkbox" name="si_4"></td>
+                        <td class="center-check"><input type="checkbox" name="no_4"></td>
+                        <td id="doc-4"></td>
+                        <td><textarea id="obs-4" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>5. Constancia de autenticación (si aplica).</td>
+                        <td class="center-check"><input type="checkbox" name="si_5"></td>
+                        <td class="center-check"><input type="checkbox" name="no_5"></td>
+                        <td id="doc-5"></td>
+                        <td><textarea id="obs-5" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>6. Solicitud por escrito del egresado.</td>
+                        <td class="center-check"><input type="checkbox" name="si_6"></td>
+                        <td class="center-check"><input type="checkbox" name="no_6"></td>
+                        <td id="doc-6"></td>
+                        <td><textarea id="obs-6" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>7. Autorización por escrito con Vo. Bo.</td>
+                        <td class="center-check"><input type="checkbox" name="si_7"></td>
+                        <td class="center-check"><input type="checkbox" name="no_7"></td>
+                        <td id="doc-7"></td>
+                        <td><textarea id="obs-7" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>8. Certificado 75% maestría/doctorado (Créditos).</td>
+                        <td class="center-check"><input type="checkbox" name="si_8"></td>
+                        <td class="center-check"><input type="checkbox" name="no_8"></td>
+                        <td id="doc-8"></td>
+                        <td><textarea id="obs-8" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>9. Dictamen de equivalencia.</td>
+                        <td class="center-check"><input type="checkbox" name="si_9"></td>
+                        <td class="center-check"><input type="checkbox" name="no_9"></td>
+                        <td id="doc-9"></td>
+                        <td><textarea id="obs-9" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>10. Reporte Individual (EGEL).</td>
+                        <td class="center-check"><input type="checkbox" name="si_10"></td>
+                        <td class="center-check"><input type="checkbox" name="no_10"></td>
+                        <td id="doc-10"></td>
+                        <td><textarea id="obs-10" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>11. Oficio Control Escolar (Revista).</td>
+                        <td class="center-check"><input type="checkbox" name="si_11"></td>
+                        <td class="center-check"><input type="checkbox" name="no_11"></td>
+                        <td id="doc-11"></td>
+                        <td><textarea id="obs-11" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>12. Carta de aceptación revista.</td>
+                        <td class="center-check"><input type="checkbox" name="si_12"></td>
+                        <td class="center-check"><input type="checkbox" name="no_12"></td>
+                        <td id="doc-12"></td>
+                        <td><textarea id="obs-12" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>13. Autorización trámite titulación (Art 5).</td>
+                        <td class="center-check"><input type="checkbox" name="si_13"></td>
+                        <td class="center-check"><input type="checkbox" name="no_13"></td>
+                        <td id="doc-13"></td>
+                        <td><textarea id="obs-13" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>14. Certificado de Servicio Social.</td>
+                        <td class="center-check"><input type="checkbox" name="si_14"></td>
+                        <td class="center-check"><input type="checkbox" name="no_14"></td>
+                        <td id="doc-14"></td>
+                        <td><textarea id="obs-14" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>15. Autorización evaluación profesional.</td>
+                        <td class="center-check"><input type="checkbox" name="si_15"></td>
+                        <td class="center-check"><input type="checkbox" name="no_15"></td>
+                        <td id="doc-15"></td>
+                        <td><textarea id="obs-15" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>16. Formato de datos expedición título.</td>
+                        <td class="center-check"><input type="checkbox" name="si_16"></td>
+                        <td class="center-check"><input type="checkbox" name="no_16"></td>
+                        <td id="doc-16"></td>
+                        <td><textarea id="obs-16" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>17. Dos Fotografías.</td>
+                        <td class="center-check"><input type="checkbox" name="si_17"></td>
+                        <td class="center-check"><input type="checkbox" name="no_17"></td>
+                        <td id="doc-17"></td>
+                        <td><textarea id="obs-17" rows="2"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>18. Sobre bolsa.</td>
+                        <td class="center-check"><input type="checkbox" name="si_18"></td>
+                        <td class="center-check"><input type="checkbox" name="no_18"></td>
+                        <td id="doc-18"></td>
+                        <td><textarea id="obs-18" rows="2"></textarea></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="/static/js/checklist.js"></script>
+</body>
+</html>
